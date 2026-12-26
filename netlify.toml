@@ -1,5 +1,5 @@
 [build]
-  command = "hugo --gc --minify -b $URL"
+  command = "hugo --gc --minify -b $URL && cp homepage.html public/index.html"
   publish = "public"
 
 [build.environment]
@@ -10,12 +10,26 @@
   HUGO_ENV = "production"
 
 [context.deploy-preview]
-  command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
+  command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL && cp homepage.html public/index.html"
 
 [context.branch-deploy]
-  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL && cp homepage.html public/index.html"
 
 [[plugins]]
   package = "netlify-plugin-hugo-cache-resources"
   [plugins.inputs]
     debug = true
+
+
+# Keep bookmarks and links from existing Hugo detail pages working.
+[[redirects]]
+  from = "/research/"
+  to = "/#research"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/research/index.html"
+  to = "/#research"
+  status = 302
+  force = true
